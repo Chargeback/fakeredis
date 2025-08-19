@@ -11,6 +11,7 @@ require "fakeredis/zset"
 require "fakeredis/bitop_command"
 require "fakeredis/geo_commands"
 require "fakeredis/version"
+require 'digest'
 
 class Redis
   module Connection
@@ -154,6 +155,17 @@ class Redis
       def bgsave; end
 
       def bgrewriteaof; end
+
+      def script(*args)
+        case args[0]
+        when /load/i
+          Digest::SHA1.hexdigest(args[1])
+        when /kill/i
+          "OK"
+        else
+          raise Redis::CommandError, "ERR unknown command 'script #{args[0]}'"
+        end
+      end
 
       def evalsha; end
 

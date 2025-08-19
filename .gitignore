@@ -7,3 +7,5 @@ pkg/*
 .ruby-version
 .ruby-gemset
 bin
+
+.idea
